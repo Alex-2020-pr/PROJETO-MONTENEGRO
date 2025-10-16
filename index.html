@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Parceria SPDATA & HM Regional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --primary-dark: #003d82;
+            --secondary: #28a745;
+            --accent: #ffc107;
+            --accent-dark: #e0a800;
+            --dark: #343a40;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23003d82" fill-opacity="0.2" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,181.3C960,181,1056,139,1152,138.7C1248,139,1344,181,1392,202.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            width: 150px;
+            height: 150px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            overflow: hidden;
+            padding: 10px;
+        }
+        
+        .logo:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .logo-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .header-cta {
+            margin-top: 2rem;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            font-weight: 500;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        nav a:hover::after {
+            width: 80%;
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .section-header p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* Cards */
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: var(--accent);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            color: var(--accent);
+        }
+        
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .benefit-icon {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.2);
+        }
+        
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+        }
+        
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            margin: 2.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        td:last-child {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        /* Highlight */
+        .highlight {
+            background-color: var(--light);
+            border-left: 4px solid var(--accent);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .highlight h3 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .highlight h3 i {
+            color: var(--accent);
+        }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23003d82" fill-opacity="0.2" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,181.3C960,181,1056,139,1152,138.7C1248,139,1344,181,1392,202.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-info p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .logo-container {
+                gap: 2rem;
+            }
+            
+            .logo, .logo-placeholder {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                padding: 0.8rem 1rem;
+                text-align: center;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 1.8rem;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .cta h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <!-- Substitua pelo logo real do HM Regional -->
+                    <div class="logo">
+                        <img src="hm.png" alt="Hospital Montenegro - HM Regional">
+                    </div>
+                    <!-- Substitua pelo logo real da SPDATA -->
+                    <div class="logo">
+                        <img src="spdata.png" alt="SPDATA Soluções e Sistemas">
+                    </div>
+                </div>
+                <h1 class="fade-in">Parceria Estratégica de Cooperação Tecnológica</h1>
+                <p class="subtitle fade-in delay-1">SPDATA Soluções e Sistemas para Clínicas Ltda & Hospital Montenegro - HM Regional</p>
+                <div class="header-cta fade-in delay-2">
+                    <a href="#beneficios" class="btn">Conheça os Benefícios</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#introducao"><i class="fas fa-home"></i> Introdução</a></li>
+            <li><a href="#beneficios"><i class="fas fa-star"></i> Benefícios</a></li>
+            <li><a href="#descontos"><i class="fas fa-percentage"></i> Descontos</a></li>
+            <li><a href="#exclusividade"><i class="fas fa-map-marker-alt"></i> Exclusividade</a></li>
+            <li><a href="#homologacao"><i class="fas fa-clipboard-check"></i> Homologação</a></li>
+            <li><a href="#governanca"><i class="fas fa-users"></i> Governança</a></li>
+        </ul>
+    </nav>
+    
+    <section id="introducao">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Introdução</h2>
+                <p>Esta proposta comercial tem por finalidade estabelecer os termos e condições de uma Parceria Estratégica de Cooperação Tecnológica entre a SPDATA e o HM Regional, alinhada às melhores práticas de governança de TI (COBIT 2019), gestão de serviços (ITIL 4) e qualidade (ISO 20000-1).</p>
+            </div>
+            
+            <div class="card fade-in delay-1">
+                <h3><i class="fas fa-bullseye"></i> Objetivos da Parceria</h3>
+                <p>Esta parceria visa estabelecer uma relação comercial sustentável e mutuamente benéfica, onde:</p>
+                <ul>
+                    <li>O <strong>HM Regional</strong> atua como <strong>cliente âncora e referência</strong> para as soluções SPDATA</li>
+                    <li>A <strong>SPDATA</strong> oferece condições comerciais diferenciadas mediante cooperação ativa do hospital</li>
+                    <li>Ambas as partes contribuem para o desenvolvimento e validação de novas soluções</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section id="beneficios" style="background-color: var(--light);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Benefícios para o HM Regional</h2>
+                <p>Conheça as principais vantagens desta parceria estratégica</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <h3>Descontos Progressivos</h3>
+                    <p>Descontos de até 30% sobre o valor mensal da licença, baseado no número de clientes indicados com contrato ativo.</p>
+                </div>
+                
+                <div class="benefit-card fade-in delay-1">
+                    <div class="benefit-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Acesso Prioritário</h3>
+                    <p>Acesso antecipado a novas funcionalidades durante a fase de homologação, com condições comerciais especiais.</p>
+                </div>
+                
+                <div class="benefit-card fade-in delay-2">
+                    <div class="benefit-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Suporte Dedicado</h3>
+                    <p>Suporte técnico prioritário e coordenador de projetos dedicado para acompanhamento das ações.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Exclusividade Territorial</h3>
+                    <p>Proteção em um raio de 10 km, onde a SPDATA não comercializará para concorrentes diretos.</p>
+                </div>
+                
+                <div class="benefit-card fade-in delay-1">
+                    <div class="benefit-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Centro Validador</h3>
+                    <p>Certificado de "Centro Validador SPDATA" para fortalecimento da imagem institucional como centro de inovação.</p>
+                </div>
+                
+                <div class="benefit-card fade-in delay-2">
+                    <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Governança Estratégica</h3>
+                    <p>Participação no Comitê de Acompanhamento para alinhamento estratégico e acompanhamento de indicadores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="descontos">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Modelo de Descontos Progressivos</h2>
+                <p>O HM Regional poderá indicar novos clientes para a SPDATA e receber benefícios comerciais progressivos</p>
+            </div>
+            
+            <div class="table-container fade-in">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nº de Clientes Ativos Indicados</th>
+                            <th>Desconto Mensal Aplicável</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01 cliente ativo</td>
+                            <td>5%</td>
+                        </tr>
+                        <tr>
+                            <td>02 clientes ativos</td>
+                            <td>10%</td>
+                        </tr>
+                        <tr>
+                            <td>03 clientes ativos</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td>04 clientes ativos</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td>05 clientes ativos</td>
+                            <td>25%</td>
+                        </tr>
+                        <tr>
+                            <td>06 ou mais clientes ativos</td>
+                            <td>30% (teto máximo)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="highlight fade-in delay-1">
+                <h3><i class="fas fa-info-circle"></i> Condições para Aplicação dos Descontos</h3>
+                <ul>
+                    <li><strong>Temporalidade:</strong> O desconto é aplicável apenas enquanto o cliente indicado mantiver contrato ativo com a SPDATA</li>
+                    <li><strong>Perda de desconto:</strong> Caso um cliente indicado cancele ou suspenda seu contrato, o desconto será recalculado automaticamente no mês seguinte</li>
+                    <li><strong>Cálculo mensal:</strong> A revisão dos descontos ocorrerá mensalmente, sempre no dia 1º de cada mês</li>
+                    <li><strong>Cliente indicado válido:</strong> Considera-se válido o cliente que foi formalmente apresentado, assinou contrato mínimo de 12 meses e mantém adimplência</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section id="exclusividade" style="background-color: var(--light);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Exclusividade Territorial</h2>
+                <p>Proteção comercial em área estratégica</p>
+            </div>
+            
+            <div class="card fade-in">
+                <h3><i class="fas fa-map-marked-alt"></i> Área de Exclusividade</h3>
+                <p>A SPDATA compromete-se a <strong>não comercializar, licenciar ou implantar</strong> suas soluções de Gestão Hospitalar e Gestão de Operadoras em outras instituições hospitalares, clínicas ou operadoras de saúde, se localizadas em um raio de <strong>10 km (dez quilômetros)</strong> a partir do endereço do HM Regional.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="homologacao">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Programa de Homologação e Validação Técnica</h2>
+                <p>O HM Regional poderá participar, de forma voluntária, do programa de homologação de novas soluções SPDATA</p>
+            </div>
+            
+            <div class="card fade-in">
+                <h3><i class="fas fa-tasks"></i> Responsabilidades do HM Regional</h3>
+                <ul>
+                    <li>Possuir estrutura e oferta de serviço compatível com a solução a ser homologada</li>
+                    <li>Disponibilizar ambiente técnico controlado para os testes</li>
+                    <li>Designar equipe técnica qualificada para validação</li>
+                    <li>Realizar testes funcionais e de integração conforme roteiro fornecido pela SPDATA</li>
+                    <li>Operacionalizar a solução depois de homologada em ambiente de produção em até 60 dias</li>
+                    <li>Emitir relatório técnico de avaliação em até 30 dias</li>
+                </ul>
+            </div>
+            
+            <div class="card fade-in delay-1">
+                <h3><i class="fas fa-handshake"></i> Contrapartidas da SPDATA</h3>
+                <ul>
+                    <li>Acesso prioritário com condições comerciais especiais a novas funcionalidades durante a fase de homologação</li>
+                    <li>Suporte técnico dedicado durante todo o período de testes</li>
+                    <li>Certificado de "Centro Validador SPDATA" para uso institucional</li>
+                    <li>Designação do Coordenador de Projetos dedicado para planejar e acompanhar as ações de homologação</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section id="governanca" style="background-color: var(--light);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Governança da Parceria</h2>
+                <p>Estrutura de acompanhamento e gestão da parceria</p>
+            </div>
+            
+            <div class="card fade-in">
+                <h3><i class="fas fa-users-cog"></i> Comitê Estratégico SPDATA - HM Regional</h3>
+                <p>Será instituído um <strong>Comitê de Acompanhamento</strong>, com as seguintes características:</p>
+                <ul>
+                    <li><strong>Composição:</strong> 2 representantes de cada parte (técnico + comercial)</li>
+                    <li><strong>Frequência:</strong> Reuniões trimestrais</li>
+                    <li><strong>Pauta obrigatória:</strong>
+                        <ul>
+                            <li>Análise de indicadores de SLA, CSAT, NUS</li>
+                            <li>Avaliação de possibilidades para melhorias em processos e uso do Sistema</li>
+                            <li>Avaliação de oportunidades de homologação</li>
+                            <li>Alinhamento quanto ao atendimento estratégico das partes</li>
+                            <li>Análise de necessidades de benchmarking de clientes da SPDATA</li>
+                            <li>Avaliação de clientes indicados pelo HM Regional ativos</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="fade-in">Pronto para esta parceria estratégica?</h2>
+                <p class="fade-in delay-1">Entre em contato conosco para discutir os próximos passos e formalizar esta parceria de sucesso.</p>
+                <a href="#" class="btn fade-in delay-2">Solicitar Reunião</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">SPDATA & HM Regional</div>
+                <div class="footer-info">
+                    <p><strong>SPDATA Soluções e Sistemas para Clínicas Ltda</strong></p>
+                    <p>CNPJ: 35.136.855/0001-29</p>
+                    <p>Data: Outubro de 2025</p>
+                </div>
+                <p>Documento modelo de parceria estratégica ajustado em atendimento à análise e discussão de proposta comercial.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Adiciona animação de fade-in quando os elementos entram na viewport
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                fadeInObserver.observe(element);
+            });
+            
+            // Smooth scroll para links de navegação
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
